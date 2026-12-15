@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="Cadastro de Atendimento"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Nome -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nome" />
+
+        <EditText
+            android:id="@+id/edtNome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:inputType="textPersonName|textCapWords"
+            android:minHeight="48dp" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Telefone" />
+
+        <EditText
+            android:id="@+id/edtTelefone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:inputType="phone"
+            android:minHeight="48dp" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tipo de corte" />
+
+        <RadioGroup
+            android:id="@+id/rgCorte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbSocial"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Social" />
+
+            <RadioButton
+                android:id="@+id/rbDegrade"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Degradê" />
+
+            <RadioButton
+                android:id="@+id/rbMaquina"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Máquina" />
+
+            <RadioButton
+                android:id="@+id/rbTesoura"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tesoura" />
+        </RadioGroup>
+
+        <!-- Horário -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Horário" />
+
+        <EditText
+            android:id="@+id/edtHorario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:hint="Ex.: 14:30"
+            android:inputType="time"
+            android:minHeight="48dp" />
+
+        <!-- Status -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Status" />
+
+        <RadioGroup
+            android:id="@+id/rgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/rbAgendado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Agendado" />
+
+            <RadioButton
+                android:id="@+id/rbConcluido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Concluído" />
+
+            <RadioButton
+                android:id="@+id/rbCancelado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cancelado" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnCadastrar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="Cadastrar" />
+
+    </LinearLayout>
+</ScrollView>

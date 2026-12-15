@@ -1,6 +1,5 @@
-package com.example.projetofinal;
+package com.example.projetofinal.database;
 
-import android.content.ContentValues;
 import android.content.Context;
 import android.database.sqlite.SQLiteOpenHelper;
 import android.database.sqlite.SQLiteDatabase;
@@ -8,6 +7,12 @@ public class DBHelper extends SQLiteOpenHelper {
 
     public DBHelper(Context context) {
         super(context, "barbearia.db", null, 1);
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
@@ -34,5 +39,13 @@ public class DBHelper extends SQLiteOpenHelper {
                 + "FOREIGN KEY(idcliente) REFERENCES cliente(idcliente),"
                 + "FOREIGN KEY(idcorte) REFERENCES corte(idcorte)"
                 + ")");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int versaoAntiga, int versaoNova) {
+        db.execSQL("DROP TABLE IF EXISTS agendamento");
+        db.execSQL("DROP TABLE IF EXISTS corte");
+        db.execSQL("DROP TABLE IF EXISTS cliente");
+        onCreate(db);
     }
 }
