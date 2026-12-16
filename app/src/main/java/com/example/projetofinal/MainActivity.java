@@ -1,24 +1,63 @@
 package com.example.projetofinal;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.example.projetofinal.dao.EventoAdapter;
+import com.example.projetofinal.dao.EventoDao;
+import com.example.projetofinal.database.DBHelper;
+import com.example.projetofinal.model.Evento;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class MainActivity extends AppCompatActivity {
+
+    private EventoDao eventoDao;
+    private EventoAdapter adapter;
+    private TextView txtVazio;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(barras.left, barras.top, barras.right, barras.bottom);
             return insets;
         });
+
+        eventoDao = new EventoDao(new DBHelper(this));
+
+        txtVazio = findViewById(R.id.txtVazio);
+        RecyclerView recyclerEventos = findViewById(R.id.recyclerEventos);
+        adapter = new EventoAdapter(new ArrayList<>());
+        recyclerEventos.setAdapter(adapter);
+
+        FloatingActionButton fabAdicionar = findViewById(R.id.fabAdicionar);
+        fabAdicionar.setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, CadastroEventoActivity.class)));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        carregarEventos();
+    }
+
+    private void carregarEventos() {
+        List<Evento> eventos = eventoDao.listar();
+        adapter.atualizar(eventos);
+        txtVazio.setVisibility(eventos.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gf_fundo"
+    android:fillViewport="true"
+    tools:context=".CadastroEventoActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Novo evento"
+            android:textColor="@color/gf_texto"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Nome do evento"
+            android:textColor="@color/gf_texto"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtNomeEvento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card_branco"
+            android:hint="Ex.: Buffet de sábado"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="@color/gf_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Local"
+            android:textColor="@color/gf_texto"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtLocalEvento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card_branco"
+            android:hint="Ex.: Salão Central"
+            android:inputType="textCapSentences"
+            android:maxLength="150"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="@color/gf_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Data"
+            android:textColor="@color/gf_texto"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtDataEvento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card_branco"
+            android:focusable="false"
+            android:hint="Toque para escolher a data"
+            android:inputType="none"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="@color/gf_texto" />
+
+        <Button
+            android:id="@+id/btnSalvar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:backgroundTint="@color/gf_verde"
+            android:text="Salvar"
+            android:textColor="#FFFFFF" />
+
+        <Button
+            android:id="@+id/btnCancelar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/gf_verde_claro"
+            android:text="Cancelar"
+            android:textColor="@color/gf_verde" />
+    </LinearLayout>
+</ScrollView>
