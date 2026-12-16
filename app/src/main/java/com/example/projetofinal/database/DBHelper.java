@@ -17,35 +17,43 @@ public class DBHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL("CREATE TABLE cliente ("
-                + "idcliente INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + "nome TEXT NOT NULL CHECK(length(nome) <= 50) COLLATE NOCASE,"
-                + "telefone TEXT NOT NULL CHECK(length(telefone) <= 20)"
+        db.execSQL("CREATE TABLE evento ("
+                + "id_evento INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "nome_evento TEXT NOT NULL CHECK(length(nome_evento) <= 100),"
+                + "local_evento TEXT NOT NULL CHECK(length(local_evento) <= 150),"
+                + "data_evento TEXT NOT NULL"
                 + ")");
 
-        db.execSQL("CREATE TABLE corte("
-                + "idcorte INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + "nomecorte TEXT NOT NULL UNIQUE COLLATE NOCASE"
+        db.execSQL("CREATE TABLE orcamento ("
+                + "id_orcamento INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "id_evento INTEGER NOT NULL UNIQUE,"
+                + "valor_orcado REAL NOT NULL CHECK(valor_orcado >= 0),"
+                + "FOREIGN KEY(id_evento) REFERENCES evento(id_evento) ON DELETE CASCADE"
                 + ")");
 
-        db.execSQL("CREATE TABLE agendamento ("
-                + "idagendamento INTEGER PRIMARY KEY AUTOINCREMENT,"
-                + "idcliente INTEGER NOT NULL,"
-                + "idcorte INTEGER NOT NULL,"
-                + "status TEXT NOT NULL DEFAULT 'Agendado' CHECK(status IN('Agendado', 'Concluído', 'Cancelado')),"
-                + "preco REAL NOT NULL CHECK (preco >= 0),"
-                + "data_criacao TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),"
-                + "data_agendamento TEXT,"
-                + "FOREIGN KEY(idcliente) REFERENCES cliente(idcliente),"
-                + "FOREIGN KEY(idcorte) REFERENCES corte(idcorte)"
+        db.execSQL("CREATE TABLE ingrediente ("
+                + "id_ingrediente INTEGER PRIMARY KEY AUTOINCREMENT,"
+                + "nome TEXT NOT NULL UNIQUE COLLATE NOCASE CHECK(length(nome) <= 100),"
+                + "unidade_medida TEXT NOT NULL CHECK(unidade_medida IN ('kg', 'g', 'L', 'mL', 'un')),"
+                + "custo_unitario REAL NOT NULL CHECK(custo_unitario >= 0)"
+                + ")");
+
+        db.execSQL("CREATE TABLE evento_ingrediente ("
+                + "id_evento INTEGER NOT NULL,"
+                + "id_ingrediente INTEGER NOT NULL,"
+                + "quantidade REAL NOT NULL CHECK(quantidade > 0),"
+                + "PRIMARY KEY (id_evento, id_ingrediente),"
+                + "FOREIGN KEY(id_evento) REFERENCES evento(id_evento),"
+                + "FOREIGN KEY(id_ingrediente) REFERENCES ingrediente(id_ingrediente)"
                 + ")");
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int versaoAntiga, int versaoNova) {
-        db.execSQL("DROP TABLE IF EXISTS agendamento");
-        db.execSQL("DROP TABLE IF EXISTS corte");
-        db.execSQL("DROP TABLE IF EXISTS cliente");
+        db.execSQL("DROP TABLE IF EXISTS evento");
+        db.execSQL("DROP TABLE IF EXISTS orcamento");
+        db.execSQL("DROP TABLE IF EXISTS ingrediente");
+        db.execSQL("DROP TABLE IF EXISTS evento_ingrediente");
         onCreate(db);
     }
 }

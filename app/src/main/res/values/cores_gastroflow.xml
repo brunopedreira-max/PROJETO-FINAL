@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="gf_fundo">#FAF6F0</color>
+    <color name="gf_verde">#4A5D3C</color>
+    <color name="gf_verde_claro">#E4E9DA</color>
+    <color name="gf_card">#FFFFFF</color>
+    <color name="gf_borda">#ECE6DC</color>
+    <color name="gf_texto">#1F2A1A</color>
+    <color name="gf_texto_suave">#6B6F66</color>
+</resources>

@@ -1,145 +1,179 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:background="@color/gf_fundo"
+    tools:context=".MainActivity">
+
+    <ImageView
+        android:id="@+id/imgMarca"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/bg_icone_claro"
+        android:contentDescription="Logo"
+        android:padding="5dp"
+        android:src="@drawable/ic_marca"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtMarca"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:text="GastroFlow"
+        android:textColor="@color/gf_texto"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/imgMarca"
+        app:layout_constraintStart_toEndOf="@id/imgMarca"
+        app:layout_constraintTop_toTopOf="@id/imgMarca" />
+
+    <TextView
+        android:id="@+id/txtOla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:text="Olá!"
+        android:textColor="@color/gf_texto"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/imgMarca" />
+
+    <ImageView
+        android:id="@+id/imgAvatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_avatar"
+        android:contentDescription="Perfil"
+        android:padding="11dp"
+        android:src="@drawable/ic_pessoa"
+        app:layout_constraintBottom_toBottomOf="@id/txtOla"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/txtOla" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:id="@+id/cardEficiencia"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_card_verde"
         android:orientation="vertical"
-        android:padding="24dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="Cadastro de Atendimento"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <!-- Nome -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Nome" />
-
-        <EditText
-            android:id="@+id/edtNome"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:inputType="textPersonName|textCapWords"
-            android:minHeight="48dp" />
-
+        android:padding="24dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtOla">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Telefone" />
+            android:alpha="0.85"
+            android:text="Eficiência do mês"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
 
-        <EditText
-            android:id="@+id/edtTelefone"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:inputType="phone"
-            android:minHeight="48dp" />
+            android:layout_marginTop="8dp"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
 
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tipo de corte" />
-
-        <RadioGroup
-            android:id="@+id/rgCorte"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:orientation="vertical">
-
-            <RadioButton
-                android:id="@+id/rbSocial"
+            <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Social" />
+                android:text="Desperdício"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-            <RadioButton
-                android:id="@+id/rbDegrade"
+            <TextView
+                android:id="@+id/txtDesperdicio"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Degradê" />
-
-            <RadioButton
-                android:id="@+id/rbMaquina"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Máquina" />
-
-            <RadioButton
-                android:id="@+id/rbTesoura"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tesoura" />
-        </RadioGroup>
-
-        <!-- Horário -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Horário" />
-
-        <EditText
-            android:id="@+id/edtHorario"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
-            android:hint="Ex.: 14:30"
-            android:inputType="time"
-            android:minHeight="48dp" />
-
-        <!-- Status -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Status" />
-
-        <RadioGroup
-            android:id="@+id/rgStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:orientation="vertical">
-
-            <RadioButton
-                android:id="@+id/rbAgendado"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="Agendado" />
-
-            <RadioButton
-                android:id="@+id/rbConcluido"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Concluído" />
-
-            <RadioButton
-                android:id="@+id/rbCancelado"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Cancelado" />
-        </RadioGroup>
-
-        <Button
-            android:id="@+id/btnCadastrar"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:minHeight="56dp"
-            android:text="Cadastrar" />
-
+                android:layout_marginStart="12dp"
+                android:text="15%"
+                android:textColor="#FFFFFF"
+                android:textSize="44sp"
+                android:textStyle="bold" />
+        </LinearLayout>
     </LinearLayout>
-</ScrollView>
+
+    <TextView
+        android:id="@+id/txtTituloEventos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="28dp"
+        android:text="Próximos eventos"
+        android:textColor="@color/gf_texto"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardEficiencia" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerEventos"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="20dp"
+        android:clipToPadding="false"
+        android:paddingBottom="88dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloEventos"
+        tools:itemCount="3"
+        tools:listitem="@layout/item_evento" />
+
+    <TextView
+        android:id="@+id/txtVazio"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="Nenhum evento cadastrado.\nToque no + para adicionar."
+        android:textColor="@color/gf_texto_suave"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/recyclerEventos"
+        app:layout_constraintEnd_toEndOf="@id/recyclerEventos"
+        app:layout_constraintStart_toStartOf="@id/recyclerEventos"
+        app:layout_constraintTop_toTopOf="@id/recyclerEventos" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdicionar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="Adicionar evento"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/gf_verde"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNav"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/gf_card"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:menu="@menu/menu_inferior" />
+</androidx.constraintlayout.widget.ConstraintLayout>
