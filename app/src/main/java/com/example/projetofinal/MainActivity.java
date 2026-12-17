@@ -4,7 +4,9 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -41,7 +43,17 @@ public class MainActivity extends AppCompatActivity {
 
         txtVazio = findViewById(R.id.txtVazio);
         RecyclerView recyclerEventos = findViewById(R.id.recyclerEventos);
-        adapter = new EventoAdapter(new ArrayList<>());
+        adapter = new EventoAdapter(new ArrayList<>(), new EventoAdapter.OpcoesListener() {
+            @Override
+            public void aoEditar(Evento evento) {
+                editarEvento(evento);
+            }
+
+            @Override
+            public void aoExcluir(Evento evento) {
+                confirmarExclusao(evento);
+            }
+        });
         recyclerEventos.setAdapter(adapter);
 
         FloatingActionButton fabAdicionar = findViewById(R.id.fabAdicionar);
@@ -53,6 +65,29 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         carregarEventos();
+    }
+
+    private void editarEvento(Evento evento) {
+        Intent intent = new Intent(this, CadastroEventoActivity.class);
+        intent.putExtra("id_evento", evento.getIdEvento());
+        startActivity(intent);
+    }
+
+    private void confirmarExclusao(Evento evento) {
+        new AlertDialog.Builder(this)
+                .setTitle("Excluir evento")
+                .setMessage("Excluir \"" + evento.getNomeEvento()
+                        + "\"? O orçamento e a lista de ingredientes dele também serão apagados.")
+                .setPositiveButton("Excluir", (dialog, which) -> {
+                    if (eventoDao.excluir(evento.getIdEvento()) > 0) {
+                        Toast.makeText(this, "Evento excluído", Toast.LENGTH_SHORT).show();
+                    } else {
+                        Toast.makeText(this, "Não foi possível excluir", Toast.LENGTH_SHORT).show();
+                    }
+                    carregarEventos();
+                })
+                .setNegativeButton("Cancelar", null)
+                .show();
     }
 
     private void carregarEventos() {

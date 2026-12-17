@@ -3,6 +3,7 @@ package com.example.projetofinal.dao;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.PopupMenu;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,10 +17,21 @@ import java.util.List;
 
 public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoViewHolder> {
 
-    private final List<Evento> eventos;
+    public interface OpcoesListener {
+        void aoEditar(Evento evento);
 
-    public EventoAdapter(List<Evento> eventos) {
+        void aoExcluir(Evento evento);
+    }
+
+    private static final int ID_EDITAR = 1;
+    private static final int ID_EXCLUIR = 2;
+
+    private final List<Evento> eventos;
+    private final OpcoesListener listener;
+
+    public EventoAdapter(List<Evento> eventos, OpcoesListener listener) {
         this.eventos = new ArrayList<>(eventos);
+        this.listener = listener;
     }
 
     @NonNull
@@ -36,6 +48,22 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
         holder.txtNomeEvento.setText(evento.getNomeEvento());
         holder.txtLocalEvento.setText(evento.getLocalEvento());
         holder.txtDataEvento.setText(evento.getDataEvento());
+        holder.txtOpcoes.setOnClickListener(v -> mostrarOpcoes(v, evento));
+    }
+
+    private void mostrarOpcoes(View ancora, Evento evento) {
+        PopupMenu menu = new PopupMenu(ancora.getContext(), ancora);
+        menu.getMenu().add(0, ID_EDITAR, 0, "Editar");
+        menu.getMenu().add(0, ID_EXCLUIR, 1, "Excluir");
+        menu.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == ID_EDITAR) {
+                listener.aoEditar(evento);
+            } else if (item.getItemId() == ID_EXCLUIR) {
+                listener.aoExcluir(evento);
+            }
+            return true;
+        });
+        menu.show();
     }
 
     @Override
@@ -54,12 +82,14 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
         final TextView txtNomeEvento;
         final TextView txtLocalEvento;
         final TextView txtDataEvento;
+        final TextView txtOpcoes;
 
         EventoViewHolder(@NonNull View itemView) {
             super(itemView);
             txtNomeEvento = itemView.findViewById(R.id.txtNomeEvento);
             txtLocalEvento = itemView.findViewById(R.id.txtLocalEvento);
             txtDataEvento = itemView.findViewById(R.id.txtDataEvento);
+            txtOpcoes = itemView.findViewById(R.id.txtOpcoes);
         }
     }
 }

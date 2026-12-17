@@ -47,4 +47,18 @@
             android:textColor="@color/gf_texto_suave"
             android:textSize="13sp" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtOpcoes"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="Mais opções"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="⋮"
+        android:textColor="@color/gf_texto_suave"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 </LinearLayout>

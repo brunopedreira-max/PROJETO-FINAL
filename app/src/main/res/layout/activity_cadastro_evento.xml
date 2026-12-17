@@ -15,6 +15,7 @@
         android:padding="24dp">
 
         <TextView
+            android:id="@+id/txtTitulo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Novo evento"
@@ -84,6 +85,119 @@
             android:minHeight="52dp"
             android:padding="14dp"
             android:textColor="@color/gf_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Orçamento (R$)"
+            android:textColor="@color/gf_texto"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/edtOrcamento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card_branco"
+            android:hint="Ex.: 3200,00"
+            android:inputType="numberDecimal"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="@color/gf_texto" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="Ingredientes"
+            android:textColor="@color/gf_texto"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Informe o nome, a quantidade e a unidade de medida de cada item."
+            android:textColor="@color/gf_texto_suave"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/edtNomeIngrediente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_branco"
+            android:hint="Nome do ingrediente"
+            android:inputType="textCapSentences"
+            android:maxLength="100"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="@color/gf_texto" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/edtQuantidade"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_branco"
+                android:hint="Quantidade"
+                android:inputType="numberDecimal"
+                android:minHeight="52dp"
+                android:padding="14dp"
+                android:textColor="@color/gf_texto" />
+
+            <Spinner
+                android:id="@+id/spnUnidade"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_branco" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/edtCusto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_card_branco"
+            android:hint="Custo unitário em R$ (opcional)"
+            android:inputType="numberDecimal"
+            android:minHeight="52dp"
+            android:padding="14dp"
+            android:textColor="@color/gf_texto" />
+
+        <Button
+            android:id="@+id/btnAdicionarIngrediente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/gf_verde_claro"
+            android:text="+ Adicionar à lista"
+            android:textColor="@color/gf_verde" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Adicionados (toque para remover)"
+            android:textColor="@color/gf_texto_suave"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:id="@+id/llIngredientes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
 
         <Button
             android:id="@+id/btnSalvar"

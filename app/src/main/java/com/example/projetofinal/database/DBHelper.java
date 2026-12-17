@@ -43,8 +43,8 @@ public class DBHelper extends SQLiteOpenHelper {
                 + "id_ingrediente INTEGER NOT NULL,"
                 + "quantidade REAL NOT NULL CHECK(quantidade > 0),"
                 + "PRIMARY KEY (id_evento, id_ingrediente),"
-                + "FOREIGN KEY(id_evento) REFERENCES evento(id_evento),"
-                + "FOREIGN KEY(id_ingrediente) REFERENCES ingrediente(id_ingrediente)"
+                + "FOREIGN KEY(id_evento) REFERENCES evento(id_evento) ON DELETE CASCADE,"
+                + "FOREIGN KEY(id_ingrediente) REFERENCES ingrediente(id_ingrediente) ON DELETE RESTRICT"
                 + ")");
     }
 
