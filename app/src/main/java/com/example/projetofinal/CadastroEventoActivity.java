@@ -28,6 +28,8 @@ import com.example.projetofinal.model.Evento;
 import com.example.projetofinal.model.EventoIngrediente;
 import com.example.projetofinal.model.Ingrediente;
 import com.example.projetofinal.model.Orcamento;
+import com.example.projetofinal.validacao.EventoValidador;
+import com.example.projetofinal.validacao.ValidacaoException;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -37,7 +39,7 @@ import java.util.Locale;
 
 public class CadastroEventoActivity extends AppCompatActivity {
 
-    private static final String[] UNIDADES = {"kg", "g", "L", "mL", "un"};
+    private final EventoValidador validador = new EventoValidador();
 
     private long idEventoEdicao = -1;
     private TextView txtTitulo;
@@ -95,7 +97,8 @@ public class CadastroEventoActivity extends AppCompatActivity {
         btnCancelar.setOnClickListener(v -> finish());
 
         spnUnidade.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_dropdown_item, UNIDADES));
+                android.R.layout.simple_spinner_dropdown_item,
+                EventoValidador.UNIDADES.toArray(new String[0])));
 
         idEventoEdicao = getIntent().getLongExtra("id_evento", -1);
         if (idEventoEdicao != -1) {
@@ -140,49 +143,41 @@ public class CadastroEventoActivity extends AppCompatActivity {
                 hoje.get(Calendar.DAY_OF_MONTH)).show();
     }
 
-    private Double lerNumero(String texto) {
-        try {
-            return Double.parseDouble(texto.trim().replace(',', '.'));
-        } catch (NumberFormatException e) {
-            return null;
-        }
-    }
-
     private void avisar(String mensagem) {
         Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
     }
 
     private void adicionarIngrediente() {
-        String nome = edtNomeIngrediente.getText().toString().trim();
-        Double quantidade = lerNumero(edtQuantidade.getText().toString());
-        String textoCusto = edtCusto.getText().toString().trim();
-        Double custo = textoCusto.isEmpty() ? Double.valueOf(0) : lerNumero(textoCusto);
+        String nome;
+        double quantidade;
+        double custo;
+        String unidade = (String) spnUnidade.getSelectedItem();
 
-        if (nome.isEmpty()) {
-            avisar("Informe o nome do ingrediente");
+        try {
+            nome = validador.validarNomeIngrediente(edtNomeIngrediente.getText().toString());
+            quantidade = validador.validarQuantidade(edtQuantidade.getText().toString());
+            custo = validador.validarCusto(edtCusto.getText().toString());
+            validador.validarUnidade(unidade);
+            validador.validarNaoDuplicado(nome, nomesDosItens());
+        } catch (ValidacaoException e) {
+            avisar(e.getMessage());
             return;
-        }
-        if (quantidade == null || quantidade <= 0) {
-            avisar("A quantidade deve ser maior que zero");
-            return;
-        }
-        if (custo == null || custo < 0) {
-            avisar("O custo é inválido");
-            return;
-        }
-        for (ItemForm anterior : itens) {
-            if (anterior.nome.equalsIgnoreCase(nome)) {
-                avisar("\"" + nome + "\" já está na lista");
-                return;
-            }
         }
 
-        itens.add(new ItemForm(nome, quantidade, (String) spnUnidade.getSelectedItem(), custo));
+        itens.add(new ItemForm(nome, quantidade, unidade, custo));
 
         edtNomeIngrediente.setText("");
         edtQuantidade.setText("");
         edtCusto.setText("");
         atualizarListaIngredientes();
+    }
+
+    private List<String> nomesDosItens() {
+        List<String> nomes = new ArrayList<>();
+        for (ItemForm item : itens) {
+            nomes.add(item.nome);
+        }
+        return nomes;
     }
 
     private void atualizarListaIngredientes() {
@@ -218,21 +213,14 @@ public class CadastroEventoActivity extends AppCompatActivity {
         String nome = edtNomeEvento.getText().toString().trim();
         String local = edtLocalEvento.getText().toString().trim();
         String data = edtDataEvento.getText().toString().trim();
-        String textoOrcamento = edtOrcamento.getText().toString().trim();
+        double orcamento;
 
-        if (nome.isEmpty() || local.isEmpty() || data.isEmpty() || textoOrcamento.isEmpty()) {
-            avisar("Preencha nome, local, data e orçamento");
-            return;
-        }
-
-        Double orcamento = lerNumero(textoOrcamento);
-        if (orcamento == null || orcamento < 0) {
-            avisar("Orçamento inválido");
-            return;
-        }
-
-        if (itens.isEmpty()) {
-            avisar("Adicione pelo menos um ingrediente à lista");
+        try {
+            validador.validarDadosEvento(nome, local, data);
+            orcamento = validador.validarOrcamento(edtOrcamento.getText().toString());
+            validador.validarListaIngredientes(itens.size());
+        } catch (ValidacaoException e) {
+            avisar(e.getMessage());
             return;
         }
 
@@ -289,9 +277,11 @@ public class CadastroEventoActivity extends AppCompatActivity {
                 Ingrediente existente = ingredienteDao.buscarPorNome(item.nome);
 
                 if (existente != null) {
-                    if (!existente.getUnidadeMedida().equals(item.unidade)) {
-                        return "\"" + item.nome + "\" já existe em " + existente.getUnidadeMedida()
-                                + ". Use a mesma unidade";
+                    try {
+                        validador.validarUnidadeCompativel(
+                                item.nome, existente.getUnidadeMedida(), item.unidade);
+                    } catch (ValidacaoException e) {
+                        return e.getMessage();
                     }
                     idIngrediente = existente.getIdIngrediente();
                 } else {
