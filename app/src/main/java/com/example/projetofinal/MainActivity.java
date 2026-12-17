@@ -2,7 +2,10 @@ package com.example.projetofinal;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -13,9 +16,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.projetofinal.CadastroEventoActivity;
+import com.example.projetofinal.R;
 import com.example.projetofinal.dao.EventoAdapter;
 import com.example.projetofinal.dao.EventoDao;
 import com.example.projetofinal.database.DBHelper;
@@ -27,6 +33,8 @@ public class MainActivity extends AppCompatActivity {
     private EventoDao eventoDao;
     private EventoAdapter adapter;
     private TextView txtVazio;
+    private EditText edtBuscar;
+    private final List<Evento> todosEventos = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +50,21 @@ public class MainActivity extends AppCompatActivity {
         eventoDao = new EventoDao(new DBHelper(this));
 
         txtVazio = findViewById(R.id.txtVazio);
+        edtBuscar = findViewById(R.id.edtBuscar);
+        edtBuscar.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                aplicarFiltro();
+            }
+        });
         RecyclerView recyclerEventos = findViewById(R.id.recyclerEventos);
         adapter = new EventoAdapter(new ArrayList<>(), new EventoAdapter.OpcoesListener() {
             @Override
@@ -79,7 +102,7 @@ public class MainActivity extends AppCompatActivity {
                 .setMessage("Excluir \"" + evento.getNomeEvento()
                         + "\"? O orçamento e a lista de ingredientes dele também serão apagados.")
                 .setPositiveButton("Excluir", (dialog, which) -> {
-                    if (eventoDao.excluir(evento.getIdEvento()) > 0) {
+                    if (eventoDao.excluir(evento.getIdEvento()) > 0){
                         Toast.makeText(this, "Evento excluído", Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(this, "Não foi possível excluir", Toast.LENGTH_SHORT).show();
@@ -91,8 +114,39 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void carregarEventos() {
-        List<Evento> eventos = eventoDao.listar();
-        adapter.atualizar(eventos);
-        txtVazio.setVisibility(eventos.isEmpty() ? View.VISIBLE : View.GONE);
+        todosEventos.clear();
+        todosEventos.addAll(eventoDao.listar());
+        aplicarFiltro();
+    }
+
+    private String normalizar(String texto) {
+        return Normalizer.normalize(texto, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "")
+                .toLowerCase()
+                .trim();
+    }
+
+    private void aplicarFiltro() {
+        String busca = normalizar(edtBuscar.getText().toString());
+        if (busca.startsWith("#")) {
+            busca = busca.substring(1);
+        }
+
+        List<Evento> filtrados = new ArrayList<>();
+        for (Evento evento : todosEventos) {
+            boolean achouId = !busca.isEmpty()
+                    && String.valueOf(evento.getIdEvento()).startsWith(busca);
+            boolean achouNome = normalizar(evento.getNomeEvento()).contains(busca);
+
+            if (busca.isEmpty() || achouId || achouNome) {
+                filtrados.add(evento);
+            }
+        }
+
+        adapter.atualizar(filtrados);
+        txtVazio.setText(todosEventos.isEmpty()
+                ? "Nenhum evento cadastrado.\nToque no + para adicionar."
+                : "Nenhum evento encontrado.");
+        txtVazio.setVisibility(filtrados.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

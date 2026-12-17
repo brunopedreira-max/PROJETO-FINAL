@@ -51,7 +51,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="8dp"
-        android:text="Olá, Ana"
+        android:text="Olá! "
         android:textColor="@color/gf_texto"
         android:textSize="30sp"
         android:textStyle="bold"
@@ -120,18 +120,40 @@
         </LinearLayout>
     </LinearLayout>
 
+    <EditText
+        android:id="@+id/edtBuscar"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/bg_card_branco"
+        android:drawablePadding="10dp"
+        android:drawableStart="@drawable/ic_lupa"
+        android:hint="Buscar por id ou nome do evento"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textColor="@color/gf_texto"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardEficiencia" />
+
     <TextView
         android:id="@+id/txtTituloEventos"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="28dp"
+        android:layout_marginTop="20dp"
         android:text="Próximos eventos"
         android:textColor="@color/gf_texto"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/cardEficiencia" />
+        app:layout_constraintTop_toBottomOf="@id/edtBuscar" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerEventos"

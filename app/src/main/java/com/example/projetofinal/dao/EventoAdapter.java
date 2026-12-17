@@ -45,7 +45,7 @@ public class EventoAdapter extends RecyclerView.Adapter<EventoAdapter.EventoView
     @Override
     public void onBindViewHolder(@NonNull EventoViewHolder holder, int position) {
         Evento evento = eventos.get(position);
-        holder.txtNomeEvento.setText(evento.getNomeEvento());
+        holder.txtNomeEvento.setText("#" + evento.getIdEvento() + " · " + evento.getNomeEvento());
         holder.txtLocalEvento.setText(evento.getLocalEvento());
         holder.txtDataEvento.setText(evento.getDataEvento());
         holder.txtOpcoes.setOnClickListener(v -> mostrarOpcoes(v, evento));
