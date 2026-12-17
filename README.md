@@ -9,5 +9,4 @@ RF06 = O app deve mostrar os eventos pesquisados corretamente
 RF07 = O app não pode fechar em nenhum desses feitos
 
 Bruno de Almeida Pedreira
-
-<img width="577" height="203" alt="{697745BB-A45D-4334-9174-62C85ADD75CC}" src="https://github.com/user-attachments/assets/375deeed-3299-4b15-8d3e-a0df03d063c3" />
+<img width="351" height="548" alt="{E0578486-D60D-406D-BC52-7E1F7E7AD97D}" src="https://github.com/user-attachments/assets/b10d38e7-0912-4d37-bb80-a9dfd004c054" />
